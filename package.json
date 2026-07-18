@@ -1,0 +1,44 @@
+{
+  "name": "padivu",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local browser session recording — Chrome Extension + Next.js web app",
+  "scripts": {
+    "_turbo": "VERCEL_CONFIG_DIR_PATH=\"${VERCEL_CONFIG_DIR_PATH:-./.config/vercel-cli}\" pnpm exec turbo",
+    "build": "pnpm _turbo run build",
+    "dev": "pnpm _turbo run dev",
+    "dev:web": "pnpm _turbo run dev --filter=@padivu/web",
+    "dev:extension": "pnpm _turbo run dev --filter=@padivu/extension",
+    "lint": "pnpm _turbo run lint",
+    "typecheck": "pnpm _turbo run typecheck",
+    "test": "pnpm _turbo run test",
+    "format": "prettier --write \"**/*.{ts,tsx,js,json,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,json,md}\"",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.28.0",
+    "@types/node": "^22.15.30",
+    "eslint": "^9.28.0",
+    "eslint-config-prettier": "^10.1.5",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.1.0",
+    "prettier": "^3.5.3",
+    "turbo": "^2.5.4",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.34.0"
+  },
+  "packageManager": "pnpm@10.11.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{js,json,md}": [
+      "prettier --write"
+    ]
+  }
+}

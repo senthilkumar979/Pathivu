@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Padivu",
+  "version": "0.1.0",
+  "description": "Record browser sessions and transfer them to the Padivu web app",
+  "permissions": ["offscreen", "storage", "tabs", "scripting", "activeTab", "downloads", "alarms"],
+  "host_permissions": ["http://localhost:3000/*", "http://127.0.0.1:3000/*", "https://*/*"],
+  "background": {
+    "service_worker": "src/background/serviceWorker.ts",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "src/popup/index.html",
+    "default_title": "Padivu"
+  },
+  "options_page": "src/options/index.html",
+  "externally_connectable": {
+    "matches": ["http://localhost:3000/*", "http://127.0.0.1:3000/*", "https://*/*"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://localhost:3000/*", "http://127.0.0.1:3000/*", "https://*/*"],
+      "js": ["src/content/contentScript.ts"],
+      "run_at": "document_idle"
+    }
+  ]
+}
