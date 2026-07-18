@@ -1,0 +1,11 @@
+{
+  "name": "padivu",
+  "install": "corepack enable && corepack prepare pnpm@10.11.0 --activate && pnpm install",
+  "terminals": [
+    {
+      "name": "web",
+      "command": "pnpm build --filter=@padivu/shared && pnpm dev:web",
+      "description": "Next.js web app at http://localhost:3000"
+    }
+  ]
+}
